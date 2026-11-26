@@ -26,6 +26,9 @@ def main() -> None:
     assert 1 <= len(written) <= 200, "entry.txt must be 1-200 characters"
     assert "\n" not in written, "entry.txt must be a single line"
     assert written.strip(), "entry.txt must not be only whitespace"
+    # No leading/trailing whitespace: the judge reads the line exactly as
+    # submitted, and a stray space would blunt the clean delivery.
+    assert written == written.strip(), "entry.txt must have no edge whitespace"
     print(LINE)
 
 
